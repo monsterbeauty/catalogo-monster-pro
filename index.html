@@ -183,9 +183,10 @@ body.hasbar{padding-bottom:84px}
     <div class="how">
       <div class="step"><div class="n">1</div><h3>Elige</h3><p>Toca "Agregar" en lo que quieras. Puedes cambiar cantidades cuando quieras.</p></div>
       <div class="step"><div class="n">2</div><h3>Mándanos tu pedido</h3><p>Con un toque se arma tu mensaje y lo <a href="https://wa.me/525514203932" target="_blank" rel="noopener">enviamos por WhatsApp</a> al 55 1420 3932.</p></div>
-      <div class="step"><div class="n">3</div><h3>Confirmamos</h3><p>Revisamos existencias y te decimos el total final. Vendemos en CDMX y área metropolitana.</p></div>
+      <div class="step"><div class="n">3</div><h3>Confirmamos</h3><p>Revisamos existencias y te decimos el total final y el tiempo de entrega. Vendemos en CDMX y área metropolitana.</p></div>
       <div class="step"><div class="n">4</div><h3>Pagas</h3><p>Por transferencia o con tarjeta de crédito mediante un link de pago.</p></div>
     </div>
+    <p class="pay-note">El tiempo de envío y/o entrega depende de existencias y es de 3 a 5 días hábiles.</p>
   </section>
 
   <section class="sec" aria-labelledby="h-pay">
@@ -216,7 +217,7 @@ body.hasbar{padding-bottom:84px}
   </div>
   <div id="list"></div>
   <footer>
-    <span>Precios en pesos mexicanos, IVA incluido. Sujetos a existencias y a cambios sin previo aviso.</span>
+    <span>Precios en pesos mexicanos, IVA incluido. Sujetos a existencias y a cambios sin previo aviso. Tiempo de envío y/o entrega: de 3 a 5 días hábiles, según existencias.</span>
     <span>Monster Beauty Shop | Monster Haircraft Society</span>
   </footer>
 </div>
@@ -294,13 +295,15 @@ $('subchips').addEventListener('click', e => { const c = e.target.closest('.chip
 $('sel').addEventListener('change', render);
 $('q').addEventListener('input', render);
 function ficha(d){
-  const f = d.f, li = a => a.map(x => `<li><b>${esc(x[0])}</b> — ${esc(x[1])}</li>`).join('');
+  const f = d.f, li = a => a.map(x => `<li><b>${esc(x[0])}</b>${x[1] ? ' — ' + esc(x[1]) : ''}</li>`).join('');
   $('fmb').innerHTML = `<div class="top"><div><div class="tipo">${esc(f.tipo || d.col)}</div><h2 id="fmt">${esc(d.n)}</h2></div><button class="x" type="button" id="fx" aria-label="Cerrar">✕</button></div>
    ${f.descripcion ? `<div><h3>Descripción</h3><p>${esc(f.descripcion)}</p></div>` : ''}
+   ${f.notas && f.notas.length ? `<div><h3>Notas olfativas</h3><ul>${li(f.notas)}</ul></div>` : ''}
    ${f.beneficios && f.beneficios.length ? `<div><h3>Beneficios</h3><ul>${li(f.beneficios)}</ul></div>` : ''}
    ${f.uso ? `<div><h3>Modo de uso</h3><p>${esc(f.uso)}</p></div>` : ''}
    ${f.principales && f.principales.length ? `<div><h3>Ingredientes principales</h3><ul>${li(f.principales)}</ul></div>` : ''}
    ${f.inci ? `<div><h3>Lista completa INCI</h3><p class="inci">${esc(f.inci)}</p></div>` : ''}
+   ${f.nota ? `<p class="inci">${esc(f.nota)}</p>` : ''}
    <div class="sheetbuy"><span class="now">${mx(d.p)}</span><button class="add" type="button" id="fadd">Agregar al pedido</button></div>`;
   $('fm').hidden = false; $('fx').focus();
   $('fx').onclick = closeF; $('fadd').onclick = () => { cart[d.s] = (cart[d.s] || 0) + 1; const c = document.querySelector(`.card[data-s="${d.s}"] .act`); if (c) c.innerHTML = act(d); bar(); closeF(); };
